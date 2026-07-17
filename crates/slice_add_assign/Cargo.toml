@@ -1,0 +1,12 @@
+[package]
+name = "slice_add_assign"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+rayon.workspace = true
+micropool.workspace = true
+chili.workspace = true
+par-iter.workspace = true
+par-core.workspace = true

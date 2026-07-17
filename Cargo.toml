@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/join", "crates/slice_add_assign", "crates/spawn_cpu_usage"]
+resolver = "3"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread"] }
+rayon = "1"
+micropool = "0.3"
+
+chili = "0.2.1"
+par-core = { version = "2", features = ["chili"] }
+par-iter = "2"

@@ -1,0 +1,9 @@
+[package]
+name = "spawn_cpu_usage"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio.workspace = true
+rayon.workspace = true
+micropool.workspace = true
