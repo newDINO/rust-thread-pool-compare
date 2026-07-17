@@ -57,6 +57,7 @@ version = "0.1.0"
 dependencies = [
  "chili",
  "micropool",
+ "par-core",
  "rayon",
  "tokio",
 ]

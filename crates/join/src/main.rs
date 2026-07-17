@@ -12,6 +12,7 @@ fn main() {
         "rayon" => test_rayon(),
         "micropool" => test_micropool(),
         "chili" => test_chili(),
+        "chili_par_core" => test_chili_par_core(),
         _ => println!("Not supported: {}", name),
     }
 }
@@ -65,6 +66,18 @@ fn test_chili() {
 
     for _ in 0..N_ITER {
         s.join(|_| {}, |_| {});
+    }
+
+    println!("{:?}", t1.elapsed());
+}
+
+fn test_chili_par_core() {
+    // test on chili but do not have local Scope
+
+    let t1 = Instant::now();
+
+    for _ in 0..1e9 as usize {
+        par_core::join(|| {}, || {});
     }
 
     println!("{:?}", t1.elapsed());

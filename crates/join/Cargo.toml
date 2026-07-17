@@ -9,3 +9,4 @@ tokio.workspace = true
 rayon.workspace = true
 micropool.workspace = true
 chili.workspace = true
+par-core.workspace = true
