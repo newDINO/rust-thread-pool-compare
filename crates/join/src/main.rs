@@ -13,6 +13,7 @@ fn main() {
         "micropool" => test_micropool(),
         "chili" => test_chili(),
         "chili_par_core" => test_chili_par_core(),
+        "single_thread" => test_single_thread(),
         _ => println!("Not supported: {}", name),
     }
 }
@@ -76,8 +77,23 @@ fn test_chili_par_core() {
 
     let t1 = Instant::now();
 
-    for _ in 0..1e9 as usize {
+    for _ in 0..N_ITER {
         par_core::join(|| {}, || {});
+    }
+
+    println!("{:?}", t1.elapsed());
+}
+
+fn test_single_thread() {
+    let t1 = Instant::now();
+
+    #[inline(never)]
+    fn join<R1, R2>(f1: impl FnOnce() -> R1, f2: impl FnOnce() -> R2) -> (R1, R2) {
+        (f1(), f2())
+    }
+
+    for _ in 0..N_ITER {
+        join(core::hint::black_box(|| {}), core::hint::black_box(|| {}));
     }
 
     println!("{:?}", t1.elapsed());
